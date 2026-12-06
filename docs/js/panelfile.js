@@ -7,7 +7,42 @@
   const TC = ['#5B7396', '#8FA9C9', '#B79BC4', '#9C5F86', '#C77B8F', '#E6A9A3', '#F1D98A', '#D9A93A', '#A9A24F', '#B6CFA6'];
   const OC = ['#22314a', '#2d3f5c', '#46264f', '#5c2a4a', '#6b2a3a', '#6b3a36', '#6b5a1c', '#6b4a0c', '#3d4f2a', '#3d5a35'];
   const SUBC = { HIV: '#4d5f2a', hivaids: '#7a5a8a' };
-  const REMARKS = { Mrtrad: 'Almost all comments, 2 posts. Very little in r/HIV after the 2024 restriction; steady in r/hivaids.' };
+  const REMARKS = {
+    Mrtrad: 'Almost all comments, 2 posts. Very little in r/HIV after the 2024 restriction; steady in r/hivaids.',
+    TinyCatLady1978: 'Arrived in late 2023, just before the restriction. Built up in r/hivaids during it; only active in r/HIV from mid-2026.',
+    MasterMind19991: 'Arrived in late 2025. A poster in r/hivaids at first (27 posts), then almost entirely in r/HIV once it opened up in mid-2026.',
+  };
+  /* per-user prose for the case file: subtitle, the three exhibit leads (A, B, C) and the footer */
+  const S = (n) => `<b class="sr">${n}</b>`, HIV = S('r/HIV'), AIDS = S('r/hivaids');
+  const PROSE = {
+    Mrtrad: {
+      sub: 'u/Mrtrad was one of the most active accounts in our data, mainly replying rather than posting. In total, the account sent 636 treatment-related messages over four and a half years, with all but two of them being comments.',
+      lead: [
+        `This user answered questions in ${HIV} steadily through 2022 and 2023 with up to 32 comments in a month. However from January 2024, the account’s messages stopped: it had one comment during the restriction and only a handful since reopening. In contrast, the account’s commenting in ${AIDS} never stopped, sitting at a steady two to ten a month with no surge to make up for the lost ${HIV} activity.`,
+        `In ${HIV}, their replies clustered around test results, general questions and symptom timing, the exposure-and-testing side of the forum. In ${AIDS} the same person mostly talks about living on treatment, side effects and being undetectable. Switch between the subreddits to see the two halves of one user.`,
+        `A few of their replies as the model saw them (lowercased, punctuation removed), with the topic assigned to each. The ${HIV} ones answer people worried about an exposure; the ${AIDS} ones answer people already on medication.`,
+      ],
+      foot: `One account, two roles: a reassurer in ${HIV} until the shutter came down, and a steady voice on treatment in ${AIDS} throughout.`,
+    },
+    TinyCatLady1978: {
+      sub: `u/TinyCatLady1978 only started contributing in late 2023, weeks before ${HIV} was restricted. The account has 251 messages in total, with 90% of them being in ${AIDS}.`,
+      lead: [
+        `With ${HIV} closed to new posts, this user built their presence in ${AIDS} instead, commenting there most months of 2024 and 2025, up to 19 times in a month. They barely wrote in ${HIV} until mid-2026, when the forum opened up again and their comments there climbed to a handful a month.`,
+        `Their ${AIDS} comments are mostly about side effects and switching, living on treatment, and insurance. The few in ${HIV} lean toward general questions and test results. Switch between the subreddits to compare.`,
+        `A few of their replies as the model saw them (lowercased, punctuation removed), with the topic assigned to each. Most of them answer questions about PEP, in ${AIDS} as well as in ${HIV}.`,
+      ],
+      foot: `An ${AIDS} regular first, and an ${HIV} commenter only once the rules loosened.`,
+    },
+    MasterMind19991: {
+      sub: `u/MasterMind19991 is the newest of the three, arriving in late 2025 after ${HIV} had reopened under strict rules. The account has 205 messages in under a year, split almost evenly between the two forums.`,
+      lead: [
+        `This user started in ${AIDS}, and as a poster as much as a commenter: 27 posts and 79 comments packed into a few months around the turn of 2026. Then they switched forums. From mid-2026, when ${HIV} opened up again, nearly everything they wrote went there, 58 comments in a single month at the peak, and their ${AIDS} activity stopped.`,
+        `Wherever they write, the subject is living on treatment: medication, being undetectable, daily pills and missed doses, viral load. The move from ${AIDS} to ${HIV} did not change what they talked about, only where.`,
+        `A few of their messages as the model saw them (lowercased, punctuation removed), with the topic assigned to each. The ${AIDS} post asks what comes next in HIV treatment; the ${HIV} comments answer other people’s questions about side effects and refills.`,
+      ],
+      foot: `Same conversation, new address: a treatment regular who moved from ${AIDS} to ${HIV} as soon as the door opened.`,
+    },
+  };
   function mk(tag, a, p) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
   function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
   const f1 = (v) => v.toFixed(1);
@@ -27,7 +62,7 @@
       ['Messages', `${nf(u.n)} (${nf(tot.HIV.c + tot.hivaids.c)} comments, ${tot.HIV.p + tot.hivaids.p} posts)`],
       ['In r/HIV', `${nf(tot.HIV.c)} comments, ${tot.HIV.p} posts`], ['In r/hivaids', `${nf(tot.hivaids.c)} comments, ${tot.hivaids.p} posts`],
            ['Usual subjects', order.map((i) => `<span class="fl-sw" style="background:${TC[i]};border-color:${OC[i]}"></span>${kw(i)} <em>${Math.round(sums[i] / u.n * 100)}%</em>`).join('<br>')],
-      ['Note', 'Lorem ipsum dolor sit amet.'],
+      ['Note', REMARKS[u.alias] || ''],
     ];
     el.innerHTML = rows.map((r) => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
   }
@@ -148,6 +183,10 @@
     let F = files[i];
     if (!F) { F = tpl.cloneNode(true); files[files.length - 1].after(F); files.push(F); }
     F.dataset.u = u; F.querySelector('.fl-top h3').textContent = 'u/' + u; F.querySelector('.fl-agency').textContent = 'User spotlight';
+    const P = PROSE[u] || {};
+    if (P.sub) F.querySelector('.fl-sub').innerHTML = P.sub;
+    if (P.lead) F.querySelectorAll('.fl-ex .fl-lead').forEach((el, k) => { if (P.lead[k]) el.innerHTML = P.lead[k]; });
+    if (P.foot) F.querySelector('.fl-foot').innerHTML = P.foot;
     F.querySelector('.fl-top h3').id = 'fl-h' + i; F.setAttribute('aria-labelledby', 'fl-h' + i);
     F._r = makeFile(F, u);
     F.querySelectorAll('.fl-tabs').forEach((x) => x.remove());

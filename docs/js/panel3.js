@@ -144,7 +144,7 @@
 
   /* ---------- scroll ---------- */
   const wash = document.getElementById('u3Wash'), piesEl = document.getElementById('u3Pies'), chartsEl = document.getElementById('u3Charts'), cap = document.getElementById('u3Cap');
-  const CAP1 = cap.textContent, CAP2 = cap.textContent;
+  const CAP1 = cap.innerHTML, CAP2 = cap.innerHTML;
   let capState = 1;
   function progress() {
     const sr = stage.getBoundingClientRect(), nav = 68, span = sr.height - (window.innerHeight - nav);
@@ -166,7 +166,7 @@
     chartsEl.style.opacity = String(cf); chartsEl.style.transform = `translateY(${f1((1 - cf) * 40)}px)`;
     setReveal(charts[0], smooth(0.66, 0.82, p)); setReveal(charts[1], smooth(0.82, 0.98, p));
     const want = p > 0.5 ? 2 : 1;
-    if (want !== capState) { capState = want; cap.textContent = want === 2 ? CAP2 : CAP1; }
+    if (want !== capState) { capState = want; cap.innerHTML = want === 2 ? CAP2 : CAP1; }
   }
   function renderAll() { pies.forEach((p) => p.render()); charts.forEach((c) => c.render()); frame(); }
   let busy = false;

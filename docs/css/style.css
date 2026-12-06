@@ -274,13 +274,17 @@ html{scroll-padding-top:calc(var(--nav) + 6px)}
 .hiv .ti{display:block;line-height:1.12;font-style:italic;padding:0 2%}
 
 /* credit sticker: always on, bottom right, never in the way of clicks */
-.sticker{position:fixed;right:clamp(8px,1.6vw,22px);bottom:clamp(8px,1.8vh,20px);z-index:55;width:clamp(124px,12.4vw,162px);aspect-ratio:150/100;display:flex;align-items:center;justify-content:center;
+.sticker{position:fixed;right:clamp(8px,1.6vw,22px);bottom:clamp(8px,1.8vh,20px);z-index:55;width:clamp(124px,12.4vw,162px);aspect-ratio:150/112;display:flex;align-items:center;justify-content:center;
   transform:rotate(-3deg);pointer-events:none;filter:drop-shadow(3px 3px 0 rgba(103,49,65,.28))}
 .st-bg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .sticker p{font-family:"Patrick Hand","Kalam","Segoe Print",cursive;position:relative;margin:0;padding:0 8% 3%;text-align:center;font-size:clamp(11px,.95vw,13px);line-height:1.02;color:var(--ink)}
 .sticker b{font-weight:400;font-style:italic}
 .sticker span{font-size:.92em}
 .sticker .heart{display:inline-block;width:1.05em;height:1em;vertical-align:-.12em;margin:0 .14em}
+.sticker .st-scroll{display:inline-block;margin-top:5px;font-style:italic;color:var(--rasp);font-size:.9em;letter-spacing:.01em}
+.sticker .st-arr{display:inline-block;width:.8em;height:.95em;vertical-align:-.14em;margin-left:.22em;animation:st-bob 1.5s ease-in-out infinite}
+@keyframes st-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
+.reduce .st-arr{animation:none}
 .nextwrap{padding-right:clamp(0px,8vw,120px)}
 @media (max-width:560px){.sticker{width:118px}.sticker p{font-size:10.5px}.nextwrap{padding-right:0;margin-bottom:56px}}
 .computer-svg .pn{font-weight:700;font-family:"Patrick Hand","Kalam","Segoe Print",cursive;font-size:11px;fill:#3d1a26;text-anchor:middle;opacity:0;animation:fillin .8s ease 2.6s forwards}
@@ -542,7 +546,7 @@ body.in-analyses #landing,body.in-analyses #brief,body.in-analyses #storefront,b
 .tk-paper li::before{content:"\25A2";margin:0 10px 0 -26px;color:var(--rasp)}
 .tk-paper s{text-decoration-color:var(--rasp);text-decoration-thickness:2px;opacity:.7}
 .tk-end{margin:90px 0 0;text-align:center;font-size:clamp(20px,2.4vw,30px);font-style:italic}
-.tk-end{display:table;margin-left:auto;margin-right:auto;padding:12px 34px;border:2.6px solid var(--rasp);border-radius:60% 40% 55% 45%/55% 50% 50% 45%;transform:rotate(-.8deg);background:rgba(255,253,245,.5)}
+.tk-end{display:block;width:fit-content;max-width:min(24em,84%);margin-left:auto;margin-right:auto;padding:clamp(18px,2.6vw,28px) clamp(44px,8vw,100px);line-height:1.25;border:2.6px solid var(--rasp);border-radius:52% 48% 50% 50%/60% 56% 44% 40%;transform:rotate(-.8deg);background:rgba(255,253,245,.5)}
 @media (max-width:820px){
   .tk-collage{display:flex;flex-direction:column;gap:30px;min-height:0}
   .tk-note{margin:0!important;transform:rotate(-1deg)!important}.tk-b{transform:rotate(1deg)!important}
@@ -609,13 +613,14 @@ body.in-analyses #landing,body.in-analyses #brief,body.in-analyses #storefront,b
 .u3-head h3{margin:0 0 4px;font-size:clamp(26px,3vw,38px);font-weight:400;font-style:italic;line-height:1.05}
 .u3-head p{margin:0;font-size:clamp(16px,1.5vw,19px)}
 .u3-body,.u3-pies,.u3-charts{min-height:0}
-.u3-pies{position:absolute;left:0;right:0;top:112px;bottom:14px;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);padding:0 clamp(14px,4vw,64px);align-items:center}
+.u3-body{position:relative;flex:1;min-height:0}
+.u3-pies{position:absolute;left:0;right:0;top:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);padding:0 clamp(14px,4vw,64px);align-items:center}
 .u3-pie{display:flex;flex-direction:column;height:min(100%,520px);margin:0;will-change:transform,opacity;background:#FFFDF5}
 .u3-pie:first-child{transform-origin:50% 50%;rotate:-.6deg}
 .u3-pie2{rotate:.5deg}
 .u3-pieplot{flex:1;min-height:0;width:100%}
 .u3-pieplot svg{display:block;font-family:var(--font)}
-.u3-charts{position:absolute;left:0;right:0;top:112px;bottom:14px;display:grid;grid-template-rows:1fr 1fr;gap:18px;padding:6px clamp(14px,4vw,64px) 0;opacity:0;will-change:opacity,transform}
+.u3-charts{position:absolute;left:0;right:0;top:0;bottom:0;display:grid;grid-template-rows:1fr 1fr;gap:18px;padding:6px clamp(14px,4vw,64px) 0;opacity:0;will-change:opacity,transform}
 .u3-chart{display:flex;flex-direction:column;min-height:0;margin:0;padding:12px 16px 8px;background:#FFFDF5;max-width:1060px;width:100%;justify-self:center}
 .u3-chart:first-child{rotate:-.3deg}.u3-chart:last-child{rotate:.3deg}
 .u3-plot{flex:1;min-height:0;width:100%}
@@ -628,7 +633,7 @@ body.in-analyses #landing,body.in-analyses #brief,body.in-analyses #storefront,b
 .reduce .u3-pies,.reduce .u3-charts{position:relative;top:auto;bottom:auto;opacity:1;transform:none}
 .reduce .u3-pieplot{height:360px}.reduce .u3-plot{height:260px}.reduce .u3-chart{margin-top:18px}
 @media (max-width:760px){
-  .u3-pies{grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:14px;top:128px}
+  .u3-pies{grid-template-columns:1fr;grid-template-rows:1fr 1fr;gap:14px}
   .u3-pie{height:100%}
   .u3-head p{font-size:15px}
 }
@@ -648,14 +653,14 @@ body.in-analyses #landing,body.in-analyses #brief,body.in-analyses #storefront,b
 .fl-ex{position:relative;margin-top:30px}
 .fl-ex h4{margin:0 0 6px;font-family:"Courier New",ui-monospace,monospace;font-size:clamp(16px,2vw,20px);font-weight:700;color:var(--ink-d)}
 .fl-ex h4 span{display:inline-block;border:2px solid var(--ink-d);padding:0 7px 1px;margin-right:9px;font-size:.85em}
-.fl-lead{margin:0 0 12px;font-size:clamp(16px,1.6vw,19px);max-width:46em}
-.fl-sheet{margin:18px 0 6px;padding:12px 14px 8px;background:#FBF7EA}
+.fl-lead{margin:0 0 26px;font-size:clamp(16px,1.6vw,19px);max-width:46em}
+.fl-sheet{margin:0 0 6px;padding:12px 14px 8px;background:#FBF7EA}
 .fl-sheet::after{display:none}
 .fl-act{width:100%;height:clamp(150px,20vw,200px)}
 .fl-act svg,.fl-top-plot svg{display:block;font-family:var(--font)}
 .fl-bar{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .5s ease}
 .fl-sheet.in .fl-bar{transform:scaleY(1)}
-.fl-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.fl-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .fl-tw{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,320px);gap:clamp(10px,2vw,26px);align-items:start}
 .fl-topsheet{margin-top:12px}
 .fl-top-plot{width:100%;height:clamp(250px,34vw,340px)}

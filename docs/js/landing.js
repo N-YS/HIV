@@ -471,7 +471,7 @@
       if (it.extra === 'rule') { const bq = it.el.querySelector('blockquote'); if (bq) bq.style.borderLeftColor = `rgba(142,47,74,${clamp((a - 0.4) / 0.4)})`; }
       if (it.extra === 'list') it.el.querySelectorAll('li').forEach((li, i) => {
         const la = reduce ? 1 : clamp((a - 0.35 - i * 0.14) / 0.3);
-        li.style.opacity = la; li.style.translate = `${(1 - la) * 24}px 0`;
+        li.style.opacity = la;
         const s = li.querySelector('s'); if (s) s.style.textDecorationColor = `rgba(142,47,74,${clamp((a - 0.85) / 0.15)})`;
       });
     });
