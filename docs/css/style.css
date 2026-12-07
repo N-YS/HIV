@@ -153,7 +153,7 @@ body::after{content:"";position:fixed;inset:0;background:url(../assets/grain.png
 /* shutter */
 .shutter{position:relative;z-index:1;height:330vh;height:330svh;background-color:var(--screen)}
 .shutter-stage{box-sizing:border-box;position:sticky;top:0;height:100vh;height:100svh;padding-top:var(--nav)!important;background-color:var(--screen);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2.4vh,26px);padding:0 clamp(12px,4vw,60px);overflow:hidden}
-.shop{width:min(1000px,96vw,calc((100svh - 190px)*2.17));flex:none}
+.shop{width:min(1000px,96vw,calc((100svh - 190px)*2.09));flex:none}
 .shop svg{display:block;width:100%;height:auto;overflow:visible}
 .shop .board{opacity:0;transition:opacity .5s,transform .5s;transform:translateY(-14px)}
 .shop.rules .board{opacity:1;transform:none}
