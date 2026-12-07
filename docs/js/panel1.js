@@ -151,10 +151,10 @@
       const ry = Y(d.posts[d.posts.length ? Math.round((2025.16 - A.weekStart) / A.weekStep) : 0] || 20);
       const ji = Math.round((2026.55 - A.weekStart) / A.weekStep), jy = Y(d.comments[ji]) - 8;
       if (narrow) {
-        note('reopening,\nFeb 2025', X(2025.28), Y(d.ylim * 0.42), rx1 + 3, ry - 6, 'start', -6);
+        note('reopening,\nMar 2025', X(2025.28), Y(d.ylim * 0.42), rx1 + 3, ry - 6, 'start', -6);
         note('moderation relaxed,\nJuly 2026', X(2026.92), Y(d.ylim * 0.8), X(2026.55), jy, 'end', 10);
       } else {
-        note('reopening with rules,\nFeb 2025', X(2025.36), Y(d.ylim * 0.5), rx1 + 3, ry - 6, 'start', -22);
+        note('reopening with rules,\nMar 2025', X(2025.36), Y(d.ylim * 0.5), rx1 + 3, ry - 6, 'start', -22);
         note('moderation relaxed,\nJuly 2026', X(2026.12) - 8, Y(d.ylim * 0.68), X(2026.52), jy, 'start', 14);
       }
     } else {
@@ -270,8 +270,8 @@
     };
     if (key === 'hiv') {
       lab(narrow ? 'restricted' : 'restricted', (rx0 + rx1) / 2, Y(97) + fs + 6, INKD, fs, 'middle');
-      lab('~14%', X(2022.9), Y(6) + 5, '#FFFDF5', fs - 1, 'middle');
-      lab('~60%', X(2025.95), Y(30), '#FFFDF5', fs + 1, 'middle');
+      lab('~13%', X(2022.9), Y(6) + 5, '#FFFDF5', fs - 1, 'middle');
+      lab('~50%', X(2025.95), Y(30), '#FFFDF5', fs + 1, 'middle');
       const jx = X(2026.5);
       mk('path', { d: wobble(r, jx, Y(100), jx, Y(0), 1.2), stroke: INKD, 'stroke-width': 1.5, 'stroke-dasharray': '2 6', 'stroke-linecap': 'round', opacity: 0.8 }, svg);
       const jt = mk('text', { x: jx - 6, y: Y(100) + fs + 6, 'text-anchor': 'end', 'font-size': fs - 1, 'font-style': 'italic' }, svg);
