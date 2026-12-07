@@ -18,14 +18,14 @@
     Mrtrad: {
       sub: 'u/Mrtrad was one of the most active accounts in our data, mainly replying rather than posting. In total, the account sent 639 treatment-related messages over four and a half years, with all but two of them being comments.',
       lead: [
-        `This user answered questions in ${HIV} steadily through 2022 and 2023 with up to 32 comments in a month. However from January 2024, the account’s messages stopped: it had one comment during the restriction and only a handful since reopening. In contrast, the account’s commenting in ${AIDS} never stopped, sitting at a steady two to ten a month with no surge to make up for the lost ${HIV} activity.`,
-        `In ${HIV}, their replies clustered around test results and general questions, the exposure-and-testing side of the forum. In ${AIDS} the same person mostly talks about living on treatment, questions and advice, and side effects. Switch between the subreddits to see the two halves of one user.`,
+        `This user answered questions in ${HIV} steadily through 2022 and 2023 with up to 32 comments in a month. However from January 2024, the account’s messages stopped: it had one comment during the restriction and only a handful since reopening. In contrast, the account’s commenting in ${AIDS} never stopped, sitting at a steady one to eleven a month with no surge to make up for the lost ${HIV} activity.`,
+        `In ${HIV}, their replies clustered around test results and general questions, the exposure-and-testing side of the forum. In ${AIDS} the same person mostly talks about living on treatment, questions and advice, and thanks and prescriptions. Switch between the subreddits to see the two halves of one user.`,
         `A few of their replies as the model saw them (lowercased, punctuation removed), with the topic assigned to each. The ${HIV} ones answer people worried about an exposure; the ${AIDS} ones answer people already on medication.`,
       ],
       foot: `One account, two roles: a reassurer in ${HIV} until the shutter came down, and a steady voice on treatment in ${AIDS} throughout.`,
     },
     TinyCatLady1978: {
-      sub: `u/TinyCatLady1978 only started contributing in late 2023, weeks before ${HIV} was restricted. The account has 250 messages in total, with 88% of them being in ${AIDS}.`,
+      sub: `u/TinyCatLady1978 only started contributing in late 2023, a few months before ${HIV} was restricted. The account has 250 messages in total, with 88% of them being in ${AIDS}.`,
       lead: [
         `With ${HIV} closed to new posts, this user built their presence in ${AIDS} instead, commenting there most months of 2024 and 2025, up to 19 times in a month. They barely wrote in ${HIV} until mid-2026, when the forum opened up again and their comments there climbed to a handful a month.`,
         `Their ${AIDS} comments are mostly about side effects and switching, thanks and prescriptions, and general questions. The few in ${HIV} lean toward test results and general questions. Switch between the subreddits to compare.`,
