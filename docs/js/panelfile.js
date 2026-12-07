@@ -22,7 +22,6 @@
         `In ${HIV}, their replies clustered around test results and general questions, the exposure-and-testing side of the forum. In ${AIDS} the same person mostly talks about living on treatment, questions and advice, and thanks and prescriptions. Switch between the subreddits to see the two halves of one user.`,
         `A few of their replies as the model saw them (lowercased, punctuation removed), with the topic assigned to each. The ${HIV} ones answer people worried about an exposure; the ${AIDS} ones answer people already on medication.`,
       ],
-      foot: `One account, two roles: a reassurer in ${HIV} until the shutter came down, and a steady voice on treatment in ${AIDS} throughout.`,
     },
     TinyCatLady1978: {
       sub: `u/TinyCatLady1978 only started contributing in late 2023, a few months before ${HIV} was restricted. The account has 250 messages in total, with 88% of them being in ${AIDS}.`,
@@ -31,7 +30,6 @@
         `Their ${AIDS} comments are mostly about side effects and switching, thanks and prescriptions, and general questions. The few in ${HIV} lean toward test results and general questions. Switch between the subreddits to compare.`,
         `A few of their replies as the model saw them (lowercased, punctuation removed), with the topic assigned to each. Most of them answer questions about PEP, in ${AIDS} as well as in ${HIV}.`,
       ],
-      foot: `An ${AIDS} regular first, and an ${HIV} commenter only once the rules loosened.`,
     },
     MasterMind19991: {
       sub: `u/MasterMind19991 is the newest of the three, arriving in late 2025 after ${HIV} had reopened under strict rules. The account has 201 messages in under a year, split almost evenly between the two forums.`,
@@ -40,7 +38,6 @@
         `Wherever they write, the subject is living on treatment: medication, being undetectable, daily pills and missed doses, viral load. The move from ${AIDS} to ${HIV} did not change what they talked about, only where.`,
         `A few of their messages as the model saw them (lowercased, punctuation removed), with the topic assigned to each. The ${AIDS} post asks what comes next in HIV treatment; the ${HIV} comments answer other people’s questions about side effects and refills.`,
       ],
-      foot: `Same conversation, new address: a treatment regular who moved from ${AIDS} to ${HIV} as soon as the door opened.`,
     },
   };
   function mk(tag, a, p) { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
