@@ -14,7 +14,7 @@
   const brief2 = $('brief2'), b2Text = $('b2Text'), b2f1 = $('b2f1'), b2f2 = $('b2f2'), b2cap = $('b2cap'), b2Next = $('b2Next');
   const P1 = 0.65;   // the first 72% of the scroll is the zoom and the cloud; the rest fades the cloud into the brief
   let qv = reduce ? 1 : 0;
-  const forum = $('forum'), cloud = $('cloud'), hiv = $('hiv'), hint = $('hint');
+  const forum = $('forum'), cloud = $('cloud'), hiv = $('hiv'), hint = $('hint'), topnote = $('topnote');
   const PAL = ['#673141', '#4d5f2a', '#5B7396', '#7a5a8a', '#8E2F4A'];
   /* cloud words are lifted from the keyword spans inside the real posts: one word per distinct keyword */
   const wordEls = [];
@@ -136,6 +136,7 @@
       comp.style.transform = 'translate3d(' + (z * dxT) + 'px,' + (z * dyT) + 'px,0) scale(' + sc + ')';
       comp.parentNode.style.visibility = p > 0.36 ? 'hidden' : 'visible';
       hint.style.opacity = String(1 - smooth(0, 0.05, p));
+      if (topnote) { topnote.style.opacity = String(1 - smooth(0, 0.05, p)); topnote.style.animation = p > 0.0005 ? 'none' : ''; }
       hint.style.animation = p > 0.0005 ? 'none' : '';
       /* the forum is the computer's screen: same layer, carried along by the zoom */
       forum.style.transform = 'translate3d(' + ((scx - vw / 2) * (1 - z)) + 'px,' + ((scy - vh / 2) * (1 - z)) + 'px,0) scale(' + (sc * fitM) + ')';

@@ -104,7 +104,7 @@
 
   /* ================= 2. the line that draws as you scroll ================= */
   const lnStage = root.querySelector('#lnStage'), lnHost = root.querySelector('#lnChart');
-  const LC = { pep: '#8E2F4A', symptom: '#7a5a8a', undetectable: '#4d5f2a', treatment: '#5B7396', exposure: '#B07F14' };
+  const LC = { pep: '#8E2F4A', symptom: '#7a5a8a', undetectable: '#4d5f2a', treatment: '#5B7396', exposure: '#B07F14', medication: '#C77B8F' };
   const fade = (hex) => { const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(v + (200 - v) * 0.42)); return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join(''); };
   let ln = null;
   function renderLine() {
@@ -141,7 +141,7 @@
       mk('path', { d: `M${f1(X(y))} ${f1(Y(0))} L${f1(X(y))} ${f1(Y(0) + 7)}`, stroke: INKD, 'stroke-width': 1.8, 'stroke-linecap': 'round' }, svg);
       const t = mk('text', { x: X(y), y: Y(0) + 24, 'text-anchor': 'middle', 'font-size': fs }, svg); t.textContent = y;
     }
-    /* the five lines, only months with at least 30 messages */
+    /* the six lines, quarterly */
     const lines = mk('g', { 'clip-path': 'url(#lnclip)' }, svg);
     const ends = [];
     /* quarterly: mentions divided by that quarter's messages. Every quarter is drawn, so the line has no gaps;
